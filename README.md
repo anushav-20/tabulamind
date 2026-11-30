@@ -23,6 +23,7 @@ It has three parts:
 ## Contents
 
 - [Why I built this](#why-i-built-this)
+- [Screenshots](#screenshots)
 - [Results](#results)
 - [Features](#features)
 - [How it works](#how-it-works)
@@ -79,6 +80,17 @@ Average rank over all cells: RandomForest 2.76, CatBoost 3.32, LogReg 3.57, **Ta
 **RQ5 — optimization.** Dynamic **int8** quantization cut the serialized model from 0.386 MB to 0.156 MB with accuracy 0.786 → 0.785 (but it was *slower* on this CPU: 8.5 ms vs 6.3 ms). **Pruning** is free up to 30% sparsity (0.785), costs 1 point at 50% and 6 at 70% (and saves nothing without sparse kernels). **Distillation** into a 19k-parameter student reaches 0.722 vs 0.626 for the same student trained on hard labels only. **LoRA** (7.7k trainable params vs 89.6k) did *not* beat full fine-tuning here; with 60 episodes on ≤60 rows neither reliably improved a model that already works in-context.
 
 Figures: [`rq1_fewshot.png`](docs/results/rq1_fewshot.png), [`rq2_pretraining_loss.png`](docs/results/rq2_pretraining_loss.png), [`rq4_robustness.png`](docs/results/rq4_robustness.png). Full tables: [`docs/results/RESULTS.md`](docs/results/RESULTS.md).
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Few-shot learning curves](docs/screenshots/fewshot-learning-curves.webp) **Few-shot learning curves:** accuracy vs. number of training rows, TabulaMind (thick line) against six baselines | ![Pre-training loss](docs/screenshots/pretraining-loss.webp) **Meta-training loss** on the synthetic task prior |
+
+![Robustness](docs/screenshots/robustness.webp)
+**Robustness:** missing values, covariate shift, noise features, label noise and transferred FGSM attacks, TabulaMind vs. four baselines.
+
+---
 
 ## Features
 

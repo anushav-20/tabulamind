@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabulamind"
+version = "0.1.0"
+description = "A small tabular foundation model with in-context learning, uncertainty, explanations and robustness tooling."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.26", "pandas>=2.0", "scikit-learn>=1.4", "torch>=2.2"]
+
+[project.optional-dependencies]
+explain = ["shap>=0.45"]
+bench = ["xgboost>=2.0", "lightgbm>=4.0", "catboost>=1.2", "matplotlib>=3.8"]
+serve = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2"]
+track = ["mlflow>=2.10"]
+peft = ["peft>=0.10"]
+foundation = ["tabpfn>=2.0", "tabicl>=0.1"]
+dev = ["pytest>=8", "pytest-cov", "httpx", "ruff"]
+all = ["tabulamind[explain,bench,serve,dev]"]
+
+[project.scripts]
+tabulamind = "tabulamind.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tabulamind*"]
+
+[tool.setuptools.package-data]
+tabulamind = ["weights/*.pt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::UserWarning", "ignore::FutureWarning", "ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E702", "E731", "E741", "B905"]

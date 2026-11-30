@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Experiments (regenerate with the scripts in /scripts)
+runs/
+mlruns/
+wandb/
+artifacts/
+*.log
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local secrets
+.env

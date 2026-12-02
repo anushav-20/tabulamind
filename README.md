@@ -23,13 +23,14 @@ It has three parts:
 ## Contents
 
 - [Why I built this](#why-i-built-this)
-- [Screenshots](#screenshots)
 - [Results](#results)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [How it works](#how-it-works)
 - [Quick start](#quick-start)
 - [Scripts](#scripts)
 - [Project structure](#project-structure)
+- [Architecture](#architecture)
 - [Testing](#testing)
 - [Security](#security)
 - [Deployment](#deployment)
@@ -201,6 +202,27 @@ tabulamind/
 ├── docs/                 ARCHITECTURE.md, DECISIONS.md, results/
 └── .github/workflows/    ci.yml, publish.yml
 ```
+
+## Architecture
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│ cli.py · serve.py          Interfaces (CLI, FastAPI)                      │
+├──────────────────────────────────────────────────────────────────────────┤
+│ sklearn_api.py             TabulaMindClassifier: context views, ensembling │
+├──────────────────────────────────────────────────────────────────────────┤
+│ uncertainty.py  explain.py  robustness.py  optimize.py  benchmark.py      │
+│                            Reliability + efficiency tooling               │
+├──────────────────────────────────────────────────────────────────────────┤
+│ preprocess.py  prior.py  metrics.py       Data handling, task prior       │
+├──────────────────────────────────────────────────────────────────────────┤
+│ model.py · train.py        TabularICL transformer, pre-training           │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+Dependencies point **downwards only**: `model.py` knows nothing about scikit-learn; `metrics.py` knows nothing about PyTorch.
+
+More detail, including the reasoning behind the main choices, is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Testing
 
